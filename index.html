@@ -28,7 +28,7 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- 🚀 SUPABASE SDK -->
+    <!-- SUPABASE SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
@@ -254,7 +254,7 @@
                     </div>
                 </div>
 
-                <!-- COMMENTS SECTION (SUPABASE INTEGRATED) -->
+                <!-- COMMENTS SECTION -->
                 <div class="border-t border-gray-800 pt-8">
                     <h3 class="text-lg font-bold text-white mb-4 flex items-center justify-between">
                         <span id="modal-comments-header" class="flex items-center gap-2"></span>
@@ -289,10 +289,10 @@
     <!-- JAVASCRIPT LOGIC -->
     <script>
         // ==========================================
-        // 🚀 SUPABASE CONFIGURATION (මෙතන වෙනස් කරන්න)
+        // 🚀 SUPABASE CONFIGURATION 
         // ==========================================
         const SUPABASE_URL = 'https://vwdbpzoivzskymjdcdx.supabase.co';       
-        const SUPABASE_ANON_KEY = 'ඔබගේ_Publishable_Key_එක_මෙතනට_දාන්න'; // ⚠️ මෙතන ඔබේ Key එක දාන්න
+        const SUPABASE_ANON_KEY = 'sb_publishable_CRrDCnq-_eaih1MhaQ427g_jauW-pif'; // ⚠️ මෙතන ඔබේ Publishable Key එක දාන්න
         
         const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         let commentCounts = {};
