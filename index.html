@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineLanka Multi-Lang Reviews — සිනමා පාරාදීසය</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+                        crimson: { 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c' },
+                        darkBg: '#0b0f19', darkCard: '#111827', darkBorder: '#1f2937',
+                    },
+                    fontFamily: {
+                        multilang: ['Noto Sans Sinhala', 'Noto Sans Tamil', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 🚀 SUPABASE SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body { font-family: 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Inter', sans-serif; background-color: #0b0f19; color: #f3f4f6; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        .glass-nav { background: rgba(11, 15, 25, 0.90); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .glass-card { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-card:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .text-gradient-gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="sticky top-0 z-40 glass-nav border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-crimson-600 to-gold-500 flex items-center justify-center shadow-lg shadow-crimson-600/30">
+                        <i class="fa-solid fa-film text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span id="nav-logo-text" class="text-xl sm:text-2xl font-black tracking-wide text-white">
+                            සිනමා <span class="text-gradient-gold">පාරාදීසය</span>
+                        </span>
+                        <span class="block text-[10px] tracking-widest text-gray-400 font-semibold uppercase -mt-1">CineLanka Reviews</span>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#" onclick="resetFilters()" id="nav-home" class="text-gold-400 hover:text-white transition flex items-center gap-2"></a>
+                    <a href="#featured" id="nav-featured" class="text-gray-300 hover:text-gold-400 transition"></a>
+                    <a href="#reviews" id="nav-all" class="text-gray-300 hover:text-gold-400 transition"></a>
+                    <button onclick="toggleSavedDrawer()" id="nav-bookmarks" class="relative text-gray-300 hover:text-gold-400 transition flex items-center gap-2"></button>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <div class="relative bg-gray-900/90 border border-gold-500/40 rounded-xl px-2.5 py-1.5 flex items-center gap-2 shadow-inner">
+                        <i class="fa-solid fa-globe text-gold-400 text-sm"></i>
+                        <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer pr-1">
+                            <option value="si" class="bg-gray-900 text-white">සිංහල (Sinhala)</option>
+                            <option value="en" class="bg-gray-900 text-white">English</option>
+                            <option value="ta" class="bg-gray-900 text-white">தமிழ் (Tamil)</option>
+                        </select>
+                    </div>
+                    <button onclick="scrollToReviews()" id="btn-explore" class="bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-gray-950 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition transform hover:scale-105 shadow-lg shadow-gold-500/20 hidden sm:flex items-center gap-2"></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <section id="featured" class="relative py-6 md:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 id="hero-tag" class="text-xs font-bold uppercase tracking-widest text-gold-500 flex items-center gap-2"></h2>
+                    <h3 id="hero-heading" class="text-2xl md:text-3xl font-extrabold text-white mt-1"></h3>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="prevFeatured()" class="w-10 h-10 rounded-full glass-card hover:bg-gray-800 flex items-center justify-center text-gray-300 hover:text-white transition"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="nextFeatured()" class="w-10 h-10 rounded-full glass-card hover:bg-gray-800 flex items-center justify-center text-gray-300 hover:text-white transition"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div id="hero-banner" class="relative rounded-3xl overflow-hidden glass-card border border-gray-800 shadow-2xl min-h-[420px] md:min-h-[460px] flex items-end">
+                <div id="hero-bg" class="absolute inset-0 bg-cover bg-center transition-all duration-700 transform scale-105"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/75 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-darkBg via-darkBg/60 to-transparent"></div>
+                <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
+                        <span id="hero-genre" class="bg-crimson-600/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md"></span>
+                        <span id="hero-year" class="text-gray-300 text-xs font-semibold px-3 py-1 rounded-full bg-gray-800/80 backdrop-blur-md"></span>
+                        <div id="hero-stars" class="flex items-center gap-1 text-gold-400 text-sm"></div>
+                    </div>
+                    <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-3 leading-tight"></h1>
+                    <p id="hero-consensus" class="text-gray-300 text-sm sm:text-base line-clamp-3 mb-6 font-light leading-relaxed"></p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button id="hero-read-btn" class="bg-white hover:bg-gray-200 text-gray-950 font-extrabold px-6 py-3 rounded-xl text-sm transition transform hover:-translate-y-0.5 flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-book-open"></i> <span id="hero-btn-text"></span>
+                        </button>
+                        <div class="text-xs text-gray-400">
+                            <span id="hero-director-label"></span> <span id="hero-director" class="text-gray-200 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-8">
+                <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none w-full md:w-auto"></div>
+                <div class="flex items-center space-x-2 text-xs text-gray-400 bg-darkCard px-3.5 py-2 rounded-xl border border-gray-800">
+                    <span id="label-min-rating" class="font-medium"></span>
+                    <select id="rating-filter" onchange="applyFilters()" class="bg-transparent text-gold-400 font-bold outline-none cursor-pointer">
+                        <option value="0" id="opt-all-rating" class="bg-gray-900 text-white"></option>
+                        <option value="4.5" class="bg-gray-900 text-white">4.5+ ★</option>
+                        <option value="4.0" class="bg-gray-900 text-white">4.0+ ★</option>
+                        <option value="3.5" class="bg-gray-900 text-white">3.5+ ★</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <div class="relative w-full sm:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                    <input type="text" id="search-input" onkeyup="applyFilters()" class="w-full bg-gray-900/90 border border-gray-800 rounded-xl pl-11 pr-4 py-2.5 text-xs sm:text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-gold-500 transition">
+                </div>
+                <div class="flex items-center justify-between w-full sm:w-auto gap-4 text-xs">
+                    <span id="results-count" class="text-gray-400 font-medium"></span>
+                    <button onclick="resetFilters()" id="btn-reset" class="text-gray-400 hover:text-gold-400 underline transition"></button>
+                </div>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
+
+            <div id="no-results" class="hidden text-center py-16 glass-card rounded-3xl my-8">
+                <i class="fa-solid fa-film-slash text-5xl text-gray-600 mb-4"></i>
+                <h3 id="no-results-title" class="text-xl font-bold text-gray-300"></h3>
+                <p id="no-results-desc" class="text-sm text-gray-500 max-w-md mx-auto mt-2"></p>
+                <button onclick="resetFilters()" id="no-results-btn" class="mt-6 bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold px-6 py-2.5 rounded-xl text-sm transition"></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 bg-darkBg/90 py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-crimson-600 to-gold-500 flex items-center justify-center"><i class="fa-solid fa-film text-white text-sm"></i></div>
+                        <span id="footer-logo-text" class="text-xl font-black text-white"></span>
+                    </div>
+                    <p id="footer-about" class="text-gray-400 text-sm max-w-md leading-relaxed font-light"></p>
+                </div>
+                <div>
+                    <h4 id="footer-cats-header" class="text-white text-sm font-bold uppercase tracking-wider mb-4"></h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="setCategoryIndex(1)" id="footer-cat-1" class="hover:text-gold-400 transition"></a></li>
+                        <li><a href="#" onclick="setCategoryIndex(2)" id="footer-cat-2" class="hover:text-gold-400 transition"></a></li>
+                        <li><a href="#" onclick="setCategoryIndex(3)" id="footer-cat-3" class="hover:text-gold-400 transition"></a></li>
+                        <li><a href="#" onclick="setCategoryIndex(4)" id="footer-cat-4" class="hover:text-gold-400 transition"></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 id="footer-connect-header" class="text-white text-sm font-bold uppercase tracking-wider mb-4"></h4>
+                    <div class="flex space-x-4 text-gray-400 text-lg">
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-solid fa-rss"></i></a>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4">© 2026 CineLanka Reviews. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAILED REVIEW MODAL -->
+    <div id="review-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div class="relative bg-darkCard border border-gray-800 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl text-gray-200 my-8">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-crimson-600 text-white flex items-center justify-center transition backdrop-blur-md">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                <img id="modal-banner-img" src="" alt="Banner" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-darkCard via-darkCard/50 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-genre" class="bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase"></span>
+                        <span id="modal-year" class="bg-gray-800/90 text-gray-300 text-xs px-3 py-1 rounded-full font-semibold"></span>
+                        <span id="modal-runtime" class="bg-gray-800/90 text-gray-300 text-xs px-3 py-1 rounded-full"></span>
+                    </div>
+                    <h2 id="modal-title" class="text-2xl sm:text-4xl font-black text-white"></h2>
+                    <p id="modal-tagline" class="text-gold-400 italic text-xs sm:text-sm mt-1"></p>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-darkBg/70 p-5 rounded-2xl border border-gray-800">
+                    <div class="flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0">
+                        <span id="modal-score-label" class="text-xs uppercase font-bold text-gray-400 mb-1"></span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="modal-score" class="text-4xl font-extrabold text-gold-400"></span>
+                            <span class="text-gray-500 font-bold">/ 5.0</span>
+                        </div>
+                        <div id="modal-stars-list" class="flex gap-1 text-gold-400 text-xs mt-1"></div>
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0">
+                        <div>
+                            <span id="modal-director-label" class="text-gray-500 text-xs block font-bold uppercase"></span>
+                            <span id="modal-director" class="font-semibold text-white"></span>
+                        </div>
+                        <div>
+                            <span id="modal-cast-label" class="text-gray-500 text-xs block font-bold uppercase"></span>
+                            <span id="modal-cast" class="text-gray-300"></span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span id="modal-verdict-label" class="text-xs font-bold uppercase text-crimson-500 mb-1"></span>
+                        <p id="modal-verdict" class="text-xs text-gray-300 italic leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 id="modal-review-header" class="text-lg font-bold text-white flex items-center gap-2"></h3>
+                    <div id="modal-body-text" class="text-gray-300 leading-relaxed space-y-4 text-xs sm:text-sm font-light"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-emerald-950/20 border border-emerald-900/50 p-4 rounded-2xl">
+                        <h4 id="modal-pros-header" class="text-emerald-400 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-2"></h4>
+                        <ul id="modal-pros" class="text-xs text-gray-300 space-y-1.5 list-disc list-inside"></ul>
+                    </div>
+                    <div class="bg-crimson-950/20 border border-crimson-900/50 p-4 rounded-2xl">
+                        <h4 id="modal-cons-header" class="text-crimson-400 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-2"></h4>
+                        <ul id="modal-cons" class="text-xs text-gray-300 space-y-1.5 list-disc list-inside"></ul>
+                    </div>
+                </div>
+
+                <!-- COMMENTS SECTION (SUPABASE INTEGRATED) -->
+                <div class="border-t border-gray-800 pt-8">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center justify-between">
+                        <span id="modal-comments-header" class="flex items-center gap-2"></span>
+                        <span id="modal-comment-count" class="text-xs text-gray-400 font-normal">(0)</span>
+                    </h3>
+
+                    <form onsubmit="handleAddComment(event)" class="mb-6 space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="comment-author" required class="sm:w-1/3 bg-darkBg border border-gray-800 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500">
+                            <input type="text" id="comment-text" required class="sm:w-2/3 bg-darkBg border border-gray-800 rounded-xl px-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div class="text-right">
+                            <button type="submit" id="btn-submit-comment" class="bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold px-5 py-2 rounded-xl text-xs transition disabled:opacity-50"></button>
+                        </div>
+                    </form>
+
+                    <div id="modal-comments-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKMARKS DRAWER -->
+    <div id="bookmarks-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-darkCard border-l border-gray-800 transform translate-x-full transition-transform duration-300 ease-in-out p-6 shadow-2xl overflow-y-auto">
+        <div class="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
+            <h3 id="drawer-title" class="text-lg font-bold text-white flex items-center gap-2"></h3>
+            <button onclick="toggleSavedDrawer()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="bookmarks-list" class="space-y-4"></div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // 🚀 SUPABASE CONFIGURATION (මෙතන වෙනස් කරන්න)
+        // ==========================================
+       const SUPABASE_URL = 'https://vwdbpzoivzskymjdcdx.supabase.co';     // ඔබේ Project URL එක මෙතනට දාන්න
+        const SUPABASE_ANON_KEY = 'sb_publishable_CRrDCnq-_eaih1MhaQ427g_jauW-pif'; // ඔබේ Publishable key එක මෙතනට දාන්න
+        
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let commentCounts = {}; // Cache for comment counts
+
+        // ==========================================
+        // TRANSLATIONS & DATA (Unchanged)
+        // ==========================================
+        const translations = {
+            si: {
+                logoText: 'සිනමා <span class="text-gradient-gold">පාරාදීසය</span>',
+                navHome: '<i class="fa-solid fa-house text-xs"></i> මුල් පිටුව',
+                navFeatured: 'විශේෂ විචාරය',
+                navAll: 'සියලුම විචාර',
+                navBookmarks: '<i class="fa-solid fa-bookmark text-amber-400"></i> සුරැකි විචාර',
+                btnExplore: '<i class="fa-solid fa-clapperboard"></i> නවතම විචාර',
+                heroTag: '<i class="fa-solid fa-fire text-crimson-500"></i> සතියේ ප්‍රමුඛතම විචාරය',
+                heroHeading: 'සිනමා රසවිඳනය',
+                heroBtnText: 'සම්පූර්ණ විචාරය කියවන්න',
+                heroDirectorLabel: 'අධ්‍යක්ෂණය:',
+                labelMinRating: 'අවම අගය:',
+                optAllRating: 'සියල්ල',
+                searchPlaceholder: 'චිත්‍රපටයේ නම, අධ්‍යක්ෂක හෝ නළුවන් සොයන්න...',
+                resultsCount: 'විචාර <strong>{count}</strong> ක් පෙන්වයි',
+                btnReset: 'නැවත මුලට',
+                noResultsTitle: 'විචාර හමු නොවීය',
+                noResultsDesc: 'වර්ගීකරණය හෝ සෙවුම් වචන වෙනස් කර නැවත උත්සාහ කරන්න.',
+                noResultsBtn: 'සියලු විචාර පෙන්වන්න',
+                footerAbout: 'ශ්‍රී ලාංකේය සිනමා ලෝලීන් වෙනුවෙන් සිංහල, හොලිවුඩ්, බොලිවුඩ් සහ දකුණු ඉන්දීය චිත්‍රපට හා ටෙලිනාට්‍ය පිළිබඳ අපක්ෂපාතී සිනමා විචාර ඉදිරිපත් කරන නවාතැන.',
+                footerCatsHeader: 'වර්ගීකරණයන්',
+                footerConnectHeader: 'අප හා සම්බන්ධ වන්න',
+                modalScoreLabel: 'අපගේ අගය',
+                modalDirectorLabel: 'අධ්‍යක්ෂණය',
+                modalCastLabel: 'ප්‍රධාන රංගනය',
+                modalVerdictLabel: 'අපගේ කෙටි තීන්දුව',
+                modalReviewHeader: '<i class="fa-solid fa-feather-pointed text-gold-400"></i> දීර්ඝ සිනමා විචාරය',
+                modalProsHeader: '<i class="fa-solid fa-thumbs-up"></i> හොඳ පැති (Pros)',
+                modalConsHeader: '<i class="fa-solid fa-thumbs-down"></i> අඩුපාඩු (Cons)',
+                modalCommentsHeader: '<i class="fa-solid fa-comments text-gold-400"></i> ප්‍රේක්ෂක අදහස්',
+                commentAuthorPlaceholder: 'ඔබගේ නම',
+                commentTextPlaceholder: 'ඔබගේ අදහස ලියන්න...',
+                btnSubmitComment: 'අදහස පළ කරන්න',
+                drawerTitle: '<i class="fa-solid fa-bookmark text-gold-400"></i> සුරැකි විචාරයන්',
+                drawerEmpty: 'තවමත් කිසිදු විචාරයක් සුරැකීමට එක්කර නොමැත.',
+                readReviewBtn: 'විචාරය කියවන්න',
+                categories: ['සියල්ල', 'සිංහල සිනමාව', 'හොලිවුඩ්', 'දකුණු ඉන්දීය / බොලිවුඩ්', 'OTT / ටෙලිනාට්‍ය', 'සම්භාව්‍ය']
+            },
+            en: {
+                logoText: 'CineLanka <span class="text-gradient-gold">Reviews</span>',
+                navHome: '<i class="fa-solid fa-house text-xs"></i> Home',
+                navFeatured: 'Featured Review',
+                navAll: 'All Reviews',
+                navBookmarks: '<i class="fa-solid fa-bookmark text-amber-400"></i> Bookmarks',
+                btnExplore: '<i class="fa-solid fa-clapperboard"></i> Latest Reviews',
+                heroTag: '<i class="fa-solid fa-fire text-crimson-500"></i> Spotlight Review of the Week',
+                heroHeading: 'Cinematic Experience',
+                heroBtnText: 'Read Full Review',
+                heroDirectorLabel: 'Director:',
+                labelMinRating: 'Min Rating:',
+                optAllRating: 'All',
+                searchPlaceholder: 'Search movie title, director, cast...',
+                resultsCount: 'Showing <strong>{count}</strong> reviews',
+                btnReset: 'Reset Filters',
+                noResultsTitle: 'No Reviews Found',
+                noResultsDesc: 'Try adjusting your search query or selected category filter.',
+                noResultsBtn: 'Show All Reviews',
+                footerAbout: 'The premier Sri Lankan platform delivering unbiased film reviews for Sinhala, Hollywood, South Indian, and Teledramas.',
+                footerCatsHeader: 'Categories',
+                footerConnectHeader: 'Connect With Us',
+                modalScoreLabel: 'Our Rating',
+                modalDirectorLabel: 'Director',
+                modalCastLabel: 'Starring Cast',
+                modalVerdictLabel: 'Verdict Summary',
+                modalReviewHeader: '<i class="fa-solid fa-feather-pointed text-gold-400"></i> Detailed Critique',
+                modalProsHeader: '<i class="fa-solid fa-thumbs-up"></i> Key Strengths (Pros)',
+                modalConsHeader: '<i class="fa-solid fa-thumbs-down"></i> Drawbacks (Cons)',
+                modalCommentsHeader: '<i class="fa-solid fa-comments text-gold-400"></i> Audience Discussions',
+                commentAuthorPlaceholder: 'Your Name',
+                commentTextPlaceholder: 'Write your thoughts on this film...',
+                btnSubmitComment: 'Post Comment',
+                drawerTitle: '<i class="fa-solid fa-bookmark text-gold-400"></i> Saved Reading List',
+                drawerEmpty: 'No bookmarked reviews added yet.',
+                readReviewBtn: 'Read Review',
+                categories: ['All', 'Sinhala Cinema', 'Hollywood', 'South Indian / Bollywood', 'OTT / Teledramas', 'Classics']
+            },
+            ta: {
+                logoText: 'சினிமா <span class="text-gradient-gold">சொர்க்கம்</span>',
+                navHome: '<i class="fa-solid fa-house text-xs"></i> முகப்பு',
+                navFeatured: 'சிறப்பு விமர்சனம்',
+                navAll: 'அனைத்து விமர்சனங்கள்',
+                navBookmarks: '<i class="fa-solid fa-bookmark text-amber-400"></i> சேமிக்கப்பட்டவை',
+                btnExplore: '<i class="fa-solid fa-clapperboard"></i> புதிய விமர்சனங்கள்',
+                heroTag: '<i class="fa-solid fa-fire text-crimson-500"></i> வாரத்தின் சிறந்த விமர்சனம்',
+                heroHeading: 'சினிமா அனுபவம்',
+                heroBtnText: 'முழு விமர்சனத்தையும் படிக்கவும்',
+                heroDirectorLabel: 'இயக்கம்:',
+                labelMinRating: 'குறைந்தபட்ச மதிப்பீடு:',
+                optAllRating: 'அனைத்தும்',
+                searchPlaceholder: 'திரைப்படம், இயக்குநர் அல்லது நடிகரைத் தேடுங்கள்...',
+                resultsCount: '<strong>{count}</strong> விமர்சனங்கள் காட்டப்படுகின்றன',
+                btnReset: 'மீட்டமைக்க',
+                noResultsTitle: 'விமர்சனங்கள் எதுவுமில்லை',
+                noResultsDesc: 'தேடல் சொற்கள் அல்லது வகையை மாற்றி மீண்டும் முயற்சிக்கவும்.',
+                noResultsBtn: 'அனைத்து விமர்சனங்களையும் காட்டு',
+                footerAbout: 'இலங்கை சினிமா ரசிகர்களுக்காக சிங்களம், ஹாலிவுட், தென்னிந்திய மற்றும் நாடகங்களின் நேர்மையான விமர்சன தளம்.',
+                footerCatsHeader: 'பிரிவுகள்',
+                footerConnectHeader: 'எங்களுடன் இணையுங்கள்',
+                modalScoreLabel: 'எங்கள் மதிப்பீடு',
+                modalDirectorLabel: 'இயக்கம்',
+                modalCastLabel: 'முக்கிய நடிகர்கள்',
+                modalVerdictLabel: 'எங்கள் தீர்ப்பு',
+                modalReviewHeader: '<i class="fa-solid fa-feather-pointed text-gold-400"></i> விரிவான விமர்சனம்',
+                modalProsHeader: '<i class="fa-solid fa-thumbs-up"></i> நிறைகள் (Pros)',
+                modalConsHeader: '<i class="fa-solid fa-thumbs-down"></i> குறைகள் (Cons)',
+                modalCommentsHeader: '<i class="fa-solid fa-comments text-gold-400"></i> பார்வையாளர்களின் கருத்துக்கள்',
+                commentAuthorPlaceholder: 'உங்கள் பெயர்',
+                commentTextPlaceholder: 'உங்கள் கருத்தைப் பதிவு செய்யுங்கள்...',
+                btnSubmitComment: 'கருத்தை இடுகையிடவும்',
+                drawerTitle: '<i class="fa-solid fa-bookmark text-gold-400"></i> சேமிக்கப்பட்ட பட்டியல்',
+                drawerEmpty: 'இன்னும் எந்த விமர்சனமும் சேமிக்கப்படவில்லை.',
+                readReviewBtn: 'விமர்சனம் படிக்க',
+                categories: ['அனைத்தும்', 'சிங்கள சினிமா', 'ஹாலிவுட்', 'தென்னிந்திய / பாலிவுட்', 'OTT / நாடகங்கள்', 'செம்மொழி சினிமா']
+            }
+        };
+
+        const reviewsData = [
+            {
+                id: 'gaadi', categoryIndex: 1, year: 2023, runtime: '104 min', rating: 4.8,
+                poster: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=80',
+                isFeatured: true,
+                content: {
+                    si: { title: 'ගාඩි (Gaadi)', director: 'ප්‍රසන්න විතානගේ', cast: 'දිනක්ෂි ප්‍රියසාද්, සජිත අනුත්තර', tagline: 'කුල භේදයේ අන්ධකාරය හමුයේ පිපුණු මානව ප්‍රේමය.', consensus: 'ලංකාවේ ඓතිහාසික පසුබිම සහ කුල පීඩනය අභියෝගයට ලක්කරන ප්‍රසන්න විතානගේගේ විශිෂ්ටතම සිනමා කාව්‍යයක්.', fullReview: `1815 ඉංග්‍රීසි ආක්‍රමණය හමුවේ උඩරට රාජධානිය බිඳවැටෙන වකවානුව පසුබිම් කරගනිමින් නිර්මාණය වූ 'ගාඩි' චිත්‍රපටය, සිංහල සිනමාවේ ඓතිහාසික සිනමා පට අතර වෙනස්ම මාවතක් සලකුණු කරයි.<br><br>රොඩී කුලයේ තරුණයෙකු වන විජයා (සජිත) සහ රදල පන්තියේ තික්කි (දිනක්ෂි) අතර ගොඩනැගෙන මානව සබඳතාවය ඉතා නාට්‍යමය ලෙස සිනමා කාචයට නගා ඇත.`, pros: ['දිනක්ෂි සහ සජිතගේ පරිණත රංගනය', 'උසස් සිනමා රූප රාමුකරණය', 'තාත්වික පසුබිම් තල'], cons: ['අවසාන ජවනිකා කිහිපය තරමක් ඉක්මන් වීම'] },
+                    en: { title: 'Gaadi (Children of the Sun)', director: 'Prasanna Vithanage', cast: 'Dinakshie Priyasad, Sajitha Anuththara', tagline: 'Human dignity amidst historical caste oppression.', consensus: 'A visually breathtaking historical drama confronting Sri Lankan feudal caste structures with mastery.', fullReview: `Set in 1815 during the British takeover of the Kandyan Kingdom, 'Gaadi' chronicles Tikiri (Dinakshie), an aristocratic woman stripped of her status and forced into an outcast marriage.<br><br>Prasanna Vithanage delivers an emotionally resonant cinematic experience elevated by stellar performances and authentic art direction.`, pros: ['Exceptional lead performances', 'Stunning natural cinematography', 'Rich historical authenticity'], cons: ['Pacing accelerates slightly in the final act'] },
+                    ta: { title: 'காடி (Gaadi)', director: 'பிரசன்ன விதானகே', cast: 'டினக்ஷி பிரியசாத், சஜித அநுத்தர', tagline: 'வரலாற்று சாதிய கொடுமைகளுக்கு நடுவே பிறக்கும் மனிதநேயம்.', consensus: 'இலங்கையின் வரலாற்று சாதியக் கட்டமைப்பை சவாலுக்குட்படுத்தும் பிரசன்ன விதானகேவின் மிகச்சிறந்த திரைப்படம்.', fullReview: `1815 கண்டி இராச்சியத்தின் வீழ்ச்சியின் பின்னணியில் அமைக்கப்பட்ட 'காடி', உயர்குடி பெண்ணான டிகிரியின் வாழ்க்கைப் போராட்டத்தைப் பற்றிப் பேசுகிறது.<br><br>இயக்குநர் பிரசன்ன விதானகே மனித உணர்வுகளையும் சமூக ஏற்றத்தாழ்வுகளையும் நுட்பமாக காட்சிப்படுத்தியுள்ளார்.`, pros: ['சிறப்பான நடிப்புத் திறன்', 'அற்புதமான ஒளிப்பதிவு', 'உண்மையான வரலாற்றுப் பின்னணி'], cons: ['இறுதிப் பகுதி சற்றே விரைவாக முடிவடைகிறது'] }
+                }
+            },
+            {
+                id: 'maharaja', categoryIndex: 3, year: 2024, runtime: '142 min', rating: 4.9,
+                poster: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=1600&q=80',
+                isFeatured: true,
+                content: {
+                    si: { title: 'මහරාජා (Maharaja)', director: 'නිතිලන් සාමිමාදන්', cast: 'විජෙයි සේතුපති, අනුරාග් කාශ්‍යප්', tagline: 'නැතිවූ ලෙඩින්ජර් (ලක්ෂ්මී) සොයා යන අභිරහස් පියා.', consensus: 'විජෙයි සේතුපතිගේ 50 වන චිත්‍රපටය ලෙස පැමිණි, බුද්ධියට මෙන්ම හදවතටද එකසේ කතාකරන සුපිරි සිනමා නිර්මාණයක්.', fullReview: `දකුණු ඉන්දීය සිනමාවේ මෑතකදී බිහිවූ විශිෂ්ටතම Screenplay එකක් සහිත චිත්‍රපටය ලෙස 'Maharaja' හැඳින්විය හැක. සුළු සිදුවීමකින් ආරම්භ වී සංකීර්ණ රේඛීය නොවන (Non-linear) කාලරාමුවක් ඔස්සේ දිවෙන කතාව අවසානයේ ප්‍රේක්ෂකයා විමතියට පත් කරයි.`, pros: ['අපේක්ෂා නොකළ හැකි බුද්ධිමත් Screenplay එක', 'විජෙයි සේතුපතිගේ 50 වන චිත්‍රපට රංගනය'], cons: ['ඇතැම් ප්‍රචණ්ඩ ජවනිකා දැඩි විය හැක'] },
+                    en: { title: 'Maharaja', director: 'Nithilan Swaminathan', cast: 'Vijay Sethupathi, Anurag Kashyap', tagline: 'A quiet barber seeks justice for a stolen trash can.', consensus: 'A masterclass non-linear thriller serving as Vijay Sethupathi landmark 50th film.', fullReview: `Maharaja weaves a deceptively simple burglary complaint into an intricate web of vengeance, sacrifice, and redemption. Nithilan's screenplay structure keeps audiences guessing until the breathless climax.`, pros: ['Brilliant non-linear screenplay', 'Powerhouse performance by Sethupathi', 'Shocking emotional climax'], cons: ['Intense violent sequences'] },
+                    ta: { title: 'மகாராஜா (Maharaja)', director: 'நிதிலன் சுவாமிநாதன்', cast: 'விஜய் சேதுபதி, அனுராக் காஷ்யப்', tagline: 'காணாமல் போன "லக்ஷ்மி"யைத் தேடும் ஒரு தந்தையின் போராட்டம்.', consensus: 'விஜய் சேதுபதியின் 50வது திரைப்படமாக வெளிவந்த அசாத்தியமான திரக்கதை கொண்ட க்ரைம் த்ரில்லர்.', fullReview: `'மகாராஜா' திரைப்படம் தமிழ் சினிமாவில் சமீபத்தில் வந்த மிகச்சிறந்த நான்-லீனியர் (Non-linear) திரைக்கதைகளில் ஒன்றாகும். ஒரு சாதாரண சலூன் கடைக்காரனின் வாழ்க்கையில் நடக்கும் திருப்பங்கள் உங்களை வியப்பில் ஆழ்த்தும்.`, pros: ['புத்திசாலித்தனமான திரைக்கதை', 'விஜய் சேதுபதியின் 50வது பட வெற்றி நடிப்பு', 'மறக்க முடியாத திருப்பம்'], cons: ['சில வன்முறை காட்சிகள் அதிகம்'] }
+                }
+            },
+            {
+                id: 'dune-2', categoryIndex: 2, year: 2024, runtime: '166 min', rating: 4.8,
+                poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1600&q=80',
+                isFeatured: true,
+                content: {
+                    si: { title: 'ඩූන්: දෙවන කොටස (Dune: Part Two)', director: 'ඩෙනිස් විල්නොව්', cast: 'තිමොති චාලමෙට්, සෙන්ඩායා', tagline: 'අනාගතයේ ඉරණම වැලි කතරේ ලියැවේ.', consensus: 'නූතන Sci-Fi සිනමාවේ ස්වර්ණමය සලකුණ. දෘශ්‍ය හා ශ්‍රව්‍ය අත්දැකීමේ උපරිමය.', fullReview: `ඩෙනිස් විල්නොව් විසින් සිනමාපටගත කළ Dune 2, හොලිවුඩ් අභ්‍යවකාශ සිනමා ඉතිහාසයේ නව පිටුවක් පෙරළයි. ඇරකිස් කාන්තාරයේ දර්ශන සහ හෑන්ස් සිමර්ගේ පසුබිම් සංගීතය ප්‍රේක්ෂකයා වෙනත් ලෝකයකට ගෙන යයි.`, pros: ['අති බ්‍රහත් VFX & IMAX කැමරාකරණය', 'හෑන්ස් සිමර්ගේ සංගීතය'], cons: ['ධාවන කාලය පැය 2.5 ඉක්මවීම'] },
+                    en: { title: 'Dune: Part Two', director: 'Denis Villeneuve', cast: 'Timothée Chalamet, Zendaya', tagline: 'Beyond fear, destiny awaits on Arrakis.', consensus: 'A monumental Sci-Fi spectacle destined to define a generation of epic filmmaking.', fullReview: `Denis Villeneuve fulfills the promise of Frank Herbert’s seminal novel with Dune: Part Two. Sweeping desert landscapes, apocalyptic warfare, and Hans Zimmer’s thundering score produce pure cinematic ecstasy.`, pros: ['Peerless visual design and IMAX imagery', 'Hans Zimmer score', 'Commanding lead performances'], cons: ['Substantial runtime requirement'] },
+                    ta: { title: 'டூன்: பகுதி 2 (Dune: Part Two)', director: 'டெனிஸ் வில்லெனுவே', cast: 'திமோதி சலமே, செண்டாயா', tagline: 'எதிர்காலத்தின் தலைவிதி பாலைவனத்தில் எழுதப்படுகிறது.', consensus: 'நவீன அறிவியல்பனைவு (Sci-Fi) சினிமாவின் பிரம்மாண்டமான படைப்பு.', fullReview: `'டூன் பகுதி 2' திரைப்படம் ஹாலிவுட்டின் சிறந்த பிரம்மாண்ட திரையனுபவத்தை வழங்குகிறது. ஹான்ஸ் ஜிம்மரின் பின்னணி இசையும் காட்சிகளும் நம்மை வேறு உலகிற்கு அழைத்துச் செல்கின்றன.`, pros: ['பிரமிக்க வைக்கும் காட்சி வடிவமைப்பு', 'ஹான்ஸ் ஜிம்மரின் இசை'], cons: ['நீண்ட நேரப் படம்'] }
+                }
+            },
+            {
+                id: 'koombiyo', categoryIndex: 4, year: 2017, runtime: '57 Episodes', rating: 4.9,
+                poster: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1600&q=80',
+                isFeatured: false,
+                content: {
+                    si: { title: 'කූඹියෝ (Koombiyo)', director: 'ලක්මාල් ධර්මරත්න', cast: 'තුමිඳු දොඩන්තැන්න, කලණ ගුණසේකර', tagline: 'ලංකාවේ ක්‍රමවේදය අභියෝගයට ලක්කළ ජෙහාන්ගේ මනස.', consensus: 'ශ්‍රී ලාංකේය පුංචි තිරයේ විප්ලවයක් සිදුකළ crime-thriller ශානරයේ අතිසාර්ථක නිර්මාණය.', fullReview: `ලංකාවේ ටෙලිනාට්‍ය රසවින්දනය වෙනස්ම මාවතකට යොමුකළ 'කූඹියෝ', ජෙහාන් සහ ප්‍රියන්තගේ සංකීර්ණ අපරාධ සැලසුම් ඔස්සේ කුතුහලය උපරිමයෙන් පවත්වා ගනී.`, pros: ['තුමිඳු සහ කලණගේ ප්‍රබල රංගනය', 'බුද්ධිමත් තිරපිටපත'], cons: ['දෙවන කොටසක් නොපැමිණීම'] },
+                    en: { title: 'Koombiyo', director: 'Lakmal Dharmarathna', cast: 'Thumindu Dodantenna, Kalana Gunasekara', tagline: 'Outsmarting the systemic flaws of Sri Lanka.', consensus: 'The revolutionary crime drama series that redefined Sri Lankan television storytelling.', fullReview: `Koombiyo follows Jehan and Priyantha, two cunning masterminds executing intricate schemes in Colombo. It remains a gold standard in modern Sri Lankan media culture.`, pros: ['Iconic character chemistry', 'Sharp socio-political writing'], cons: ['Awaiting a potential sequel'] },
+                    ta: { title: 'கூம்பியோ (Koombiyo)', director: 'லக்மால் தர்மரத்ன', cast: 'துமிந்து தொடந்தன்ன, கலண குணசேகர', tagline: 'இலங்கை சமூகத்தின் அமைப்பை சவாலுக்குட்படுத்தும் மனம்.', consensus: 'இலங்கை சின்னத்திரையில் புரட்சியை ஏற்படுத்திய குற்றவியல் தொடர்.', fullReview: `'கூம்பியோ' தொடர் ஜெஹான் மற்றும் பிரியந்தா ஆகிய இரு கதாபாத்திரங்களின் நுட்பமான குற்றத்திட்டங்கள் மூலம் ரசிகர்களைக் கவர்ந்தது.`, pros: ['சிறந்த நடிப்பு கூட்டணி', 'புத்திசாலித்தனமான திரைக்கதை'], cons: ['இரண்டாம் பாகம் இன்னும் வரவில்லை'] }
+                }
+            }
+        ];
+
+        let currentLang = 'si';
+        let activeCategoryIndex = 0;
+        let currentHeroIndex = 0;
+        let activeModalId = null;
+        let savedBookmarkedIds = JSON.parse(localStorage.getItem('cinelanka_multilang_saved') || '[]');
+
+        // ==========================================
+        // SUPABASE FUNCTIONS
+        // ==========================================
+        async function loadCommentCounts() {
+            const { data, error } = await db.from('review_comment_counts').select('*');
+            if (error) { console.error('Count load error:', error); return; }
+            commentCounts = {};
+            (data || []).forEach(r => { commentCounts[r.review_id] = r.count; });
+        }
+
+        async function fetchComments(reviewId) {
+            const { data, error } = await db.from('comments').select('*').eq('review_id', reviewId).order('created_at', { ascending: false });
+            if (error) { console.error('Fetch error:', error); return []; }
+            return data || [];
+        }
+
+        async function addComment(reviewId, author, text) {
+            const { data, error } = await db.from('comments').insert([{ review_id: reviewId, author, text }]).select().single();
+            if (error) { console.error('Insert error:', error); return null; }
+            return data;
+        }
+
+        // ==========================================
+        // APP INITIALIZATION & UI
+        // ==========================================
+        window.onload = async function() {
+            await loadCommentCounts();
+            updateLanguageUI();
+        };
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            updateLanguageUI();
+        }
+
+        function updateLanguageUI() {
+            const t = translations[currentLang];
+            document.documentElement.lang = currentLang;
+
+            document.getElementById('nav-logo-text').innerHTML = t.logoText;
+            document.getElementById('nav-home').innerHTML = t.navHome;
+            document.getElementById('nav-featured').innerText = t.navFeatured;
+            document.getElementById('nav-all').innerText = t.navAll;
+            document.getElementById('nav-bookmarks').innerHTML = `${t.navBookmarks} <span id="bookmark-badge" class="${savedBookmarkedIds.length > 0 ? '' : 'hidden'} bg-crimson-600 text-white text-xs px-2 py-0.5 rounded-full font-bold">${savedBookmarkedIds.length}</span>`;
+            document.getElementById('btn-explore').innerHTML = t.btnExplore;
+
+            document.getElementById('hero-tag').innerHTML = t.heroTag;
+            document.getElementById('hero-heading').innerText = t.heroHeading;
+            document.getElementById('hero-btn-text').innerText = t.heroBtnText;
+            document.getElementById('hero-director-label').innerText = t.heroDirectorLabel;
+
+            document.getElementById('label-min-rating').innerText = t.labelMinRating;
+            document.getElementById('opt-all-rating').innerText = t.optAllRating;
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
+            document.getElementById('btn-reset').innerText = t.btnReset;
+
+            document.getElementById('no-results-title').innerText = t.noResultsTitle;
+            document.getElementById('no-results-desc').innerText = t.noResultsDesc;
+            document.getElementById('no-results-btn').innerText = t.noResultsBtn;
+
+            document.getElementById('footer-logo-text').innerHTML = t.logoText;
+            document.getElementById('footer-about').innerText = t.footerAbout;
+            document.getElementById('footer-cats-header').innerText = t.footerCatsHeader;
+            document.getElementById('footer-connect-header').innerText = t.footerConnectHeader;
+            document.getElementById('footer-cat-1').innerText = t.categories[1];
+            document.getElementById('footer-cat-2').innerText = t.categories[2];
+            document.getElementById('footer-cat-3').innerText = t.categories[3];
+            document.getElementById('footer-cat-4').innerText = t.categories[4];
+
+            document.getElementById('modal-score-label').innerText = t.modalScoreLabel;
+            document.getElementById('modal-director-label').innerText = t.modalDirectorLabel;
+            document.getElementById('modal-cast-label').innerText = t.modalCastLabel;
+            document.getElementById('modal-verdict-label').innerText = t.modalVerdictLabel;
+            document.getElementById('modal-review-header').innerHTML = t.modalReviewHeader;
+            document.getElementById('modal-pros-header').innerHTML = t.modalProsHeader;
+            document.getElementById('modal-cons-header').innerHTML = t.modalConsHeader;
+            document.getElementById('modal-comments-header').innerHTML = t.modalCommentsHeader;
+            document.getElementById('comment-author').placeholder = t.commentAuthorPlaceholder;
+            document.getElementById('comment-text').placeholder = t.commentTextPlaceholder;
+            document.getElementById('btn-submit-comment').innerText = t.btnSubmitComment;
+            document.getElementById('drawer-title').innerHTML = t.drawerTitle;
+
+            renderCategoryPills();
+            renderFeaturedHero();
+            renderReviewsGrid();
+            renderBookmarksDrawer();
+
+            if (activeModalId) { openModal(activeModalId); }
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            const cats = translations[currentLang].categories;
+            container.innerHTML = cats.map((cat, idx) => {
+                const isActive = activeCategoryIndex === idx;
+                const activeClasses = isActive ? 'bg-gradient-to-r from-gold-500 to-amber-600 text-gray-950 font-bold shadow-lg shadow-gold-500/20 scale-105' : 'bg-darkCard hover:bg-gray-800 text-gray-300 hover:text-white border border-gray-800';
+                return `<button onclick="setCategoryIndex(${idx})" class="px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${activeClasses}">${cat}</button>`;
+            }).join('');
+        }
+
+        function setCategoryIndex(idx) {
+            activeCategoryIndex = idx;
+            renderCategoryPills();
+            applyFilters();
+        }
+
+        function renderFeaturedHero() {
+            const featuredList = reviewsData.filter(r => r.isFeatured);
+            if (featuredList.length === 0) return;
+            const current = featuredList[currentHeroIndex % featuredList.length];
+            const itemLang = current.content[currentLang] || current.content['si'];
+            const categoryName = translations[currentLang].categories[current.categoryIndex];
+
+            document.getElementById('hero-bg').style.backgroundImage = `url('${current.banner}')`;
+            document.getElementById('hero-genre').innerText = categoryName;
+            document.getElementById('hero-year').innerText = current.year;
+            document.getElementById('hero-title').innerText = itemLang.title;
+            document.getElementById('hero-consensus').innerText = `"${itemLang.consensus}"`;
+            document.getElementById('hero-director').innerText = itemLang.director;
+            document.getElementById('hero-stars').innerHTML = getStarIconsHTML(current.rating);
+            document.getElementById('hero-read-btn').onclick = () => openModal(current.id);
+        }
+
+        function nextFeatured() {
+            const featuredList = reviewsData.filter(r => r.isFeatured);
+            currentHeroIndex = (currentHeroIndex + 1) % featuredList.length;
+            renderFeaturedHero();
+        }
+
+        function prevFeatured() {
+            const featuredList = reviewsData.filter(r => r.isFeatured);
+            currentHeroIndex = (currentHeroIndex - 1 + featuredList.length) % featuredList.length;
+            renderFeaturedHero();
+        }
+
+        function renderReviewsGrid() {
+            const grid = document.getElementById('reviews-grid');
+            const noResults = document.getElementById('no-results');
+            const t = translations[currentLang];
+            const filtered = getFilteredReviews();
+            document.getElementById('results-count').innerHTML = t.resultsCount.replace('{count}', filtered.length);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const itemLang = item.content[currentLang] || item.content['si'];
+                const categoryName = t.categories[item.categoryIndex];
+                const isSaved = savedBookmarkedIds.includes(item.id);
+                const cCount = commentCounts[item.id] || 0; // Supabase Comment Count
+
+                return `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="relative h-60 overflow-hidden cursor-pointer" onclick="openModal('${item.id}')">
+                        <img src="${item.poster}" alt="${itemLang.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkCard via-transparent to-black/40"></div>
+                        <div class="absolute top-3 left-3 right-3 flex justify-between items-center z-10">
+                            <span class="bg-crimson-600/90 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">${categoryName}</span>
+                            <button onclick="event.stopPropagation(); toggleBookmark('${item.id}')" class="w-8 h-8 rounded-full bg-black/60 hover:bg-gold-500 hover:text-black text-gray-300 flex items-center justify-center transition backdrop-blur-md">
+                                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark text-xs ${isSaved ? 'text-gold-400' : ''}"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-darkBg/90 border border-gold-500/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-md">
+                            <i class="fa-solid fa-star text-gold-400 text-xs"></i>
+                            <span class="text-white text-xs font-bold">${item.rating}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-gray-400 mb-1">
+                                <span>${item.year} • ${item.runtime}</span>
+                                <span class="truncate max-w-[130px]">${itemLang.director}</span>
+                            </div>
+                            <h3 onclick="openModal('${item.id}')" class="text-lg font-bold text-white hover:text-gold-400 cursor-pointer transition line-clamp-1">${itemLang.title}</h3>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed font-light">${itemLang.consensus}</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-800/80 flex items-center justify-between">
+                            <button onclick="openModal('${item.id}')" class="text-xs font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1">${t.readReviewBtn} <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                            <span class="text-[11px] text-gray-500"><i class="fa-regular fa-comment mr-1"></i>${cCount}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function getFilteredReviews() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const minRating = parseFloat(document.getElementById('rating-filter').value || '0');
+
+            return reviewsData.filter(item => {
+                const matchesCategory = activeCategoryIndex === 0 || item.categoryIndex === activeCategoryIndex;
+                const matchesRating = item.rating >= minRating;
+                const itemLang = item.content[currentLang] || item.content['si'];
+                const matchesSearch = itemLang.title.toLowerCase().includes(searchQuery) || itemLang.director.toLowerCase().includes(searchQuery) || itemLang.cast.toLowerCase().includes(searchQuery) || itemLang.consensus.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesRating && matchesSearch;
+            });
+        }
+
+        function applyFilters() { renderReviewsGrid(); }
+
+        function resetFilters() {
+            activeCategoryIndex = 0;
+            document.getElementById('search-input').value = '';
+            document.getElementById('rating-filter').value = '0';
+            renderCategoryPills();
+            applyFilters();
+        }
+
+        function scrollToReviews() {
+            document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // MODAL & SUPABASE COMMENTS LOGIC
+        // ==========================================
+        async function openModal(id) {
+            const movie = reviewsData.find(m => m.id === id);
+            if (!movie) return;
+            activeModalId = id;
+
+            const itemLang = movie.content[currentLang] || movie.content['si'];
+            const categoryName = translations[currentLang].categories[movie.categoryIndex];
+
+            document.getElementById('modal-banner-img').src = movie.banner;
+            document.getElementById('modal-genre').innerText = categoryName;
+            document.getElementById('modal-year').innerText = movie.year;
+            document.getElementById('modal-runtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${movie.runtime}`;
+            document.getElementById('modal-title').innerText = itemLang.title;
+            document.getElementById('modal-tagline').innerText = `"${itemLang.tagline}"`;
+            document.getElementById('modal-score').innerText = movie.rating;
+            document.getElementById('modal-stars-list').innerHTML = getStarIconsHTML(movie.rating);
+            document.getElementById('modal-director').innerText = itemLang.director;
+            document.getElementById('modal-cast').innerText = itemLang.cast;
+            document.getElementById('modal-verdict').innerText = itemLang.consensus;
+            document.getElementById('modal-body-text').innerHTML = itemLang.fullReview;
+            document.getElementById('modal-pros').innerHTML = itemLang.pros.map(p => `<li>${p}</li>`).join('');
+            document.getElementById('modal-cons').innerHTML = itemLang.cons.map(c => `<li>${c}</li>`).join('');
+
+            // Load Comments from Supabase
+            document.getElementById('modal-comments-list').innerHTML = `<p class="text-xs text-gray-500 italic py-2"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading comments...</p>`;
+            const comments = await fetchComments(id);
+            renderModalCommentsFromDB(comments);
+
+            document.getElementById('review-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('review-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            activeModalId = null;
+            db.removeAllChannels(); // Clean up realtime listeners
+        }
+
+        function renderModalCommentsFromDB(comments) {
+            const container = document.getElementById('modal-comments-list');
+            document.getElementById('modal-comment-count').innerText = `(${comments.length})`;
+
+            if (!comments || comments.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-500 italic py-2">No comments yet. Be the first!</p>`;
+                return;
+            }
+
+            container.innerHTML = comments.map(c => {
+                const date = new Date(c.created_at).toLocaleDateString();
+                return `
+                <div class="bg-darkBg/90 border border-gray-800 p-3 rounded-xl text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-gold-400">${escapeHTML(c.author)}</span>
+                        <span class="text-[10px] text-gray-500">${date}</span>
+                    </div>
+                    <p class="text-gray-300 font-light">${escapeHTML(c.text)}</p>
+                </div>`;
+            }).join('');
+        }
+
+        async function handleAddComment(e) {
+            e.preventDefault();
+            if (!activeModalId) return;
+
+            const authorInput = document.getElementById('comment-author');
+            const textInput = document.getElementById('comment-text');
+            const btn = document.getElementById('btn-submit-comment');
+
+            const author = authorInput.value.trim();
+            const text = textInput.value.trim();
+            if (!author || !text) return;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Wait...`;
+
+            const inserted = await addComment(activeModalId, author, text);
+
+            btn.disabled = false;
+            btn.innerText = translations[currentLang].btnSubmitComment;
+
+            if (inserted) {
+                authorInput.value = '';
+                textInput.value = '';
+                commentCounts[activeModalId] = (commentCounts[activeModalId] || 0) + 1;
+                const updated = await fetchComments(activeModalId);
+                renderModalCommentsFromDB(updated);
+                renderReviewsGrid();
+            } else {
+                alert('Comment post කරන්න බැරි වුණා. Database එක හරියට setup කරලද කියලා බලන්න.');
+            }
+        }
+
+        // ==========================================
+        // BOOKMARKS LOGIC
+        // ==========================================
+        function toggleBookmark(id) {
+            if (savedBookmarkedIds.includes(id)) {
+                savedBookmarkedIds = savedBookmarkedIds.filter(item => item !== id);
+            } else {
+                savedBookmarkedIds.push(id);
+            }
+            localStorage.setItem('cinelanka_multilang_saved', JSON.stringify(savedBookmarkedIds));
+            updateBookmarkBadge();
+            renderReviewsGrid();
+            renderBookmarksDrawer();
+        }
+
+        function updateBookmarkBadge() {
+            const badge = document.getElementById('bookmark-badge');
+            if (badge) {
+                badge.innerText = savedBookmarkedIds.length;
+                if (savedBookmarkedIds.length > 0) { badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
+            }
+        }
+
+        function toggleSavedDrawer() {
+            const drawer = document.getElementById('bookmarks-drawer');
+            drawer.classList.toggle('translate-x-full');
+            if (!drawer.classList.contains('translate-x-full')) { renderBookmarksDrawer(); }
+        }
+
+        function renderBookmarksDrawer() {
+            const container = document.getElementById('bookmarks-list');
+            const t = translations[currentLang];
+            const bookmarkedMovies = reviewsData.filter(m => savedBookmarkedIds.includes(m.id));
+
+            if (bookmarkedMovies.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-500 italic text-center py-8">${t.drawerEmpty}</p>`;
+                return;
+            }
+
+            container.innerHTML = bookmarkedMovies.map(movie => {
+                const itemLang = movie.content[currentLang] || movie.content['si'];
+                const categoryName = t.categories[movie.categoryIndex];
+                return `
+                <div class="flex items-center gap-3 bg-darkBg border border-gray-800 p-2.5 rounded-xl">
+                    <img src="${movie.poster}" alt="${itemLang.title}" class="w-12 h-16 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-bold text-white truncate cursor-pointer hover:text-gold-400" onclick="openModal('${movie.id}')">${itemLang.title}</h4>
+                        <p class="text-[10px] text-gray-400">${movie.year} • ${categoryName}</p>
+                        <div class="flex items-center gap-1 text-[10px] text-gold-400 mt-1"><i class="fa-solid fa-star"></i> ${movie.rating}</div>
+                    </div>
+                    <button onclick="toggleBookmark('${movie.id}')" class="text-gray-500 hover:text-crimson-500 p-2"><i class="fa-solid fa-trash text-xs"></i></button>
+                </div>`;
+            }).join('');
+        }
+
+        function getStarIconsHTML(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (rating >= i) { stars += '<i class="fa-solid fa-star"></i>'; } else if (rating >= i - 0.5) { stars += '<i class="fa-solid fa-star-half-stroke"></i>'; } else { stars += '<i class="fa-regular fa-star text-gray-600"></i>'; }
+            }
+            return stars;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+    </script>
+</body>
+</html>
