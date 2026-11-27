@@ -417,51 +417,138 @@
             }
         };
 
-        const reviewsData = [
+                const reviewsData = [
             {
-                id: 'gaadi', categoryIndex: 1, year: 2023, runtime: '104 min', rating: 4.8,
-                poster: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80',
-                banner: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=80',
-                isFeatured: true,
+                id: 'deadpool-wolverine', 
+                categoryIndex: 2, // Hollywood
+                year: 2024, 
+                runtime: '128 min', 
+                rating: 4.7,
+                poster: 'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80',
+                isFeatured: true, // මේක මුල් පිටුවේ උඩින්ම පෙන්වයි
                 content: {
-                    si: { title: 'ගාඩි (Gaadi)', director: 'ප්‍රසන්න විතානගේ', cast: 'දිනක්ෂි ප්‍රියසාද්, සජිත අනුත්තර', tagline: 'කුල භේදයේ අන්ධකාරය හමුයේ පිපුණු මානව ප්‍රේමය.', consensus: 'ලංකාවේ ඓතිහාසික පසුබිම සහ කුල පීඩනය අභියෝගයට ලක්කරන ප්‍රසන්න විතානගේගේ විශිෂ්ටතම සිනමා කාව්‍යයක්.', fullReview: `1815 ඉංග්‍රීසි ආක්‍රමණය හමුවේ උඩරට රාජධානිය බිඳවැටෙන වකවානුව පසුබිම් කරගනිමින් නිර්මාණය වූ 'ගාඩි' චිත්‍රපටය, සිංහල සිනමාවේ ඓතිහාසික සිනමා පට අතර වෙනස්ම මාවතක් සලකුණු කරයි.<br><br>රොඩී කුලයේ තරුණයෙකු වන විජයා (සජිත) සහ රදල පන්තියේ තික්කි (දිනක්ෂි) අතර ගොඩනැගෙන මානව සබඳතාවය ඉතා නාට්‍යමය ලෙස සිනමා කාචයට නගා ඇත.`, pros: ['දිනක්ෂි සහ සජිතගේ පරිණත රංගනය', 'උසස් සිනමා රූප රාමුකරණය', 'තාත්වික පසුබිම් තල'], cons: ['අවසාන ජවනිකා කිහිපය තරමක් ඉක්මන් වීම'] },
-                    en: { title: 'Gaadi (Children of the Sun)', director: 'Prasanna Vithanage', cast: 'Dinakshie Priyasad, Sajitha Anuththara', tagline: 'Human dignity amidst historical caste oppression.', consensus: 'A visually breathtaking historical drama confronting Sri Lankan feudal caste structures with mastery.', fullReview: `Set in 1815 during the British takeover of the Kandyan Kingdom, 'Gaadi' chronicles Tikiri (Dinakshie), an aristocratic woman stripped of her status and forced into an outcast marriage.<br><br>Prasanna Vithanage delivers an emotionally resonant cinematic experience elevated by stellar performances and authentic art direction.`, pros: ['Exceptional lead performances', 'Stunning natural cinematography', 'Rich historical authenticity'], cons: ['Pacing accelerates slightly in the final act'] },
-                    ta: { title: 'காடி (Gaadi)', director: 'பிரசன்ன விதானகே', cast: 'டினக்ஷி பிரியசாத், சஜித அநுத்தர', tagline: 'வரலாற்று சாதிய கொடுமைகளுக்கு நடுவே பிறக்கும் மனிதநேயம்.', consensus: 'இலங்கையின் வரலாற்று சாதியக் கட்டமைப்பை சவாலுக்குட்படுத்தும் பிரசன்ன விதானகேவின் மிகச்சிறந்த திரைப்படம்.', fullReview: `1815 கண்டி இராச்சியத்தின் வீழ்ச்சியின் பின்னணியில் அமைக்கப்பட்ட 'காடி', உயர்குடி பெண்ணான டிகிரியின் வாழ்க்கைப் போராட்டத்தைப் பற்றிப் பேசுகிறது.<br><br>இயக்குநர் பிரசன்ன விதானகே மனித உணர்வுகளையும் சமூக ஏற்றத்தாழ்வுகளையும் நுட்பமாக காட்சிப்படுத்தியுள்ளார்.`, pros: ['சிறப்பான நடிப்புத் திறன்', 'அற்புதமான ஒளிப்பதிவு', 'உண்மையான வரலாற்றுப் பின்னணி'], cons: ['இறுதிப் பகுதி சற்றே விரைவாக முடிவடைகிறது'] }
-                }
+                    si: { 
+                        title: 'ඩෙඩ්පූල් සහ වුල්වරීන් (Deadpool & Wolverine)', 
+                        director: 'ෂෝන් ලෙවි', 
+                        cast: 'රයන් රේනෝල්ඩ්ස්, හියු ජැක්මන්', 
+                        tagline: 'චිත්‍රපට ලෝකයේ වඩාත්ම අහඹු සහගත එකමුතුව.', 
+                        consensus: 'මාවල් (Marvel) ලෝකයේ අලුත්ම විනෝදජනක අත්දැකීම. හාස්‍යය සහ ක්‍රියාදාමයෙන් පිරුණු අපූරු චිත්‍රපටයක්.', 
+                        fullReview: `මාවල් සිනමා විශ්වයේ බිඳවැටීමත් සමඟ, වේඩ් විල්සන් (ඩෙඩ්පූල්) තමන්ගේ ලෝකය බේරාගැනීමට සහ වීරයෙකු වීමට උත්සාහ කරයි. ඒ සඳහා ඔහුට උදව් අවශ්‍ය වන අතර, ඔහු තෝරාගන්නේ වෙනත් ලෝකයක සිටින වයිට් ලෝගන් (වුල්වරීන්).<br><br>මෙම චිත්‍රපටය ෆොක්ස් (Fox) ආයතනයේ X-Men චිත්‍රපට ගැන කරන අපූරු විහිළු මාලාවකි. රයන් රේනෝල්ඩ්ස් සහ හියු ජැක්මන්ගේ තිර රංගනය අති විශිෂ්ටය.`, 
+                        pros: ['රයන් සහ හියු අතර ඇති අපූරු රසායනය', 'මාවල් ලෝකයට ගැලපෙන හාස්‍යය', 'අපේක්ෂා නොකළ තවත් චරිත රැසක්'], 
+                        cons: ['කතාවේ ගැඹුරු අර්ථයක් නොමැති වීම'] 
+                    },
+                    en: { 
+                        title: 'Deadpool & Wolverine', 
+                        director: 'Shawn Levy', 
+                        cast: 'Ryan Reynolds, Hugh Jackman', 
+                        tagline: 'The most chaotic team-up in cinematic history.', 
+                        consensus: 'A hilarious, action-packed, and meta ride that breathes fresh life into the MCU.', 
+                        fullReview: `Wade Wilson (Deadpool) is pulled from his quiet life and drafted into a mission that requires him to team up with a reluctant Wolverine. <br><br>Packed with cameos, fourth-wall breaks, and brutal action, this film is a love letter to the pre-MCU Marvel era. Reynolds and Jackman deliver an unforgettable dynamic.`, 
+                        pros: ['Incredible chemistry between the leads', 'Meta-humor at its absolute best', 'Shocking cameos'], 
+                        cons: ['Thin plot structure'] 
+                    },
+                    ta: { 
+                        title: 'டெட்பூல் & வூல்வெரின் (Deadpool & Wolverine)', 
+                        director: 'ஷான் லெவி', 
+                        cast: 'ரயான் ரெனால்ட்ஸ், ஹக் ஜாக்மேன்', 
+                        tagline: 'சினிமா உலகின் மிகவும் கேலிக்கூத்தான கூட்டணி.', 
+                        consensus: 'நகைச்சுவை மற்றும் ஆக்ஷனால் நிரம்பிய மார்வெல் திரைப்படம். ரசிகர்களுக்கு ஒரு விருந்து.', 
+                        fullReview: `தனது உலகத்தைக் காப்பாற்றுவதற்காக வூல்வெரினுடன் இணைந்து பணியாற்றும் டெட்பூலின் கதை இது. <br><br>நிறைய கேமியோக்கள் மற்றும் நகைச்சுவையுடன் கூடிய இந்தப் படம் மார்வெல் ரசிகர்களை மகிழ்விக்கும்.`, 
+                        pros: ['நடிகர்களின் அற்புதமான நடிப்பு', 'சிறந்த நகைச்சுவை', 'எதிர்பாராத திருப்பங்கள்'], 
+                        cons: ['வலுவான கதைக்களம் இல்லாமை'] 
+                    }
+                },
+                comments: [] 
             },
             {
-                id: 'maharaja', categoryIndex: 3, year: 2024, runtime: '142 min', rating: 4.9,
-                poster: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
-                banner: 'https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=1600&q=80',
+                id: 'kalki-2898', 
+                categoryIndex: 3, // South Indian / Bollywood
+                year: 2024, 
+                runtime: '180 min', 
+                rating: 4.5,
+                poster: 'https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=1600&q=80',
                 isFeatured: true,
                 content: {
-                    si: { title: 'මහරාජා (Maharaja)', director: 'නිතිලන් සාමිමාදන්', cast: 'විජෙයි සේතුපති, අනුරාග් කාශ්‍යප්', tagline: 'නැතිවූ ලෙඩින්ජර් (ලක්ෂ්මී) සොයා යන අභිරහස් පියා.', consensus: 'විජෙයි සේතුපතිගේ 50 වන චිත්‍රපටය ලෙස පැමිණි, බුද්ධියට මෙන්ම හදවතටද එකසේ කතාකරන සුපිරි සිනමා නිර්මාණයක්.', fullReview: `දකුණු ඉන්දීය සිනමාවේ මෑතකදී බිහිවූ විශිෂ්ටතම Screenplay එකක් සහිත චිත්‍රපටය ලෙස 'Maharaja' හැඳින්විය හැක. සුළු සිදුවීමකින් ආරම්භ වී සංකීර්ණ රේඛීය නොවන (Non-linear) කාලරාමුවක් ඔස්සේ දිවෙන කතාව අවසානයේ ප්‍රේක්ෂකයා විමතියට පත් කරයි.`, pros: ['අපේක්ෂා නොකළ හැකි බුද්ධිමත් Screenplay එක', 'විජෙයි සේතුපතිගේ 50 වන චිත්‍රපට රංගනය'], cons: ['ඇතැම් ප්‍රචණ්ඩ ජවනිකා දැඩි විය හැක'] },
-                    en: { title: 'Maharaja', director: 'Nithilan Swaminathan', cast: 'Vijay Sethupathi, Anurag Kashyap', tagline: 'A quiet barber seeks justice for a stolen trash can.', consensus: 'A masterclass non-linear thriller serving as Vijay Sethupathi landmark 50th film.', fullReview: `Maharaja weaves a deceptively simple burglary complaint into an intricate web of vengeance, sacrifice, and redemption. Nithilan's screenplay structure keeps audiences guessing until the breathless climax.`, pros: ['Brilliant non-linear screenplay', 'Powerhouse performance by Sethupathi', 'Shocking emotional climax'], cons: ['Intense violent sequences'] },
-                    ta: { title: 'மகாராஜா (Maharaja)', director: 'நிதிலன் சுவாமிநாதன்', cast: 'விஜய் சேதுபதி, அனுராக் காஷ்யப்', tagline: 'காணாமல் போன "லக்ஷ்மி"யைத் தேடும் ஒரு தந்தையின் போராட்டம்.', consensus: 'விஜய் சேதுபதியின் 50வது திரைப்படமாக வெளிவந்த அசாத்தியமான திரக்கதை கொண்ட க்ரைம் த்ரில்லர்.', fullReview: `'மகாராஜா' திரைப்படம் தமிழ் சினிமாவில் சமீபத்தில் வந்த மிகச்சிறந்த நான்-லீனியர் (Non-linear) திரைக்கதைகளில் ஒன்றாகும். ஒரு சாதாரண சலூன் கடைக்காரனின் வாழ்க்கையில் நடக்கும் திருப்பங்கள் உங்களை வியப்பில் ஆழ்த்தும்.`, pros: ['புத்திசாலித்தனமான திரைக்கதை', 'விஜய் சேதுபதியின் 50வது பட வெற்றி நடிப்பு', 'மறக்க முடியாத திருப்பம்'], cons: ['சில வன்முறை காட்சிகள் அதிகம்'] }
-                }
+                    si: { 
+                        title: 'කල්කි 2898 AD (Kalki 2898 AD)', 
+                        director: 'නාග් අශ්වින්', 
+                        cast: 'ප්‍රභාස්, දීපිකා පඩුකෝන්, අමිතාබ් බච්චන්', 
+                        tagline: 'ක්‍රි.ව. 2898 හි කාශී නගරයේ අවසන් බලාපොරොත්තුව.', 
+                        consensus: 'ඉන්දියානු සිනමාවේ අති දැවැන්ත ආයෝජනයක් සහිත, විශ්වීය පරිමාණයේ විද්‍යා ප්‍රබන්ධ නිර්මාණයක්.', 
+                        fullReview: `මහාභාරත යුගයේ සිට ක්‍රි.ව. 2898 දක්වා විහිදෙන කතාවක් රැගෙන එන 'කල්කි 2898 AD', අනාගත ලෝකයේ අවසාන නගරය වන කාශීහි ජීවත් වන මිනිසුන්ගේ අරගලය විස්තර කරයි.`, 
+                        pros: ['අති බ්‍රහත් VFX සහ කලා නිර්මාණ', 'අමිතාබ් බච්චන්ගේ රංගනය'], 
+                        cons: ['දෙවන භාගයේ වේගය අඩු වීම'] 
+                    },
+                    en: { 
+                        title: 'Kalki 2898 AD', 
+                        director: 'Nag Ashwin', 
+                        cast: 'Prabhas, Deepika Padukone, Amitabh Bachchan', 
+                        tagline: 'The last hope of humanity in the year 2898.', 
+                        consensus: 'A visually spectacular and ambitious sci-fi epic blending Indian mythology with a dystopian future.', 
+                        fullReview: `Set in a dystopian future in the city of Kasi, the film weaves ancient mythology with modern sci-fi elements. The scale of the production is unmatched in Indian cinema.`, 
+                        pros: ['Breathtaking world-building', 'Amitabh Bachchan\'s standout performance'], 
+                        cons: ['Slow pacing in the second half'] 
+                    },
+                    ta: { 
+                        title: 'கல்கி 2898 AD (Kalki 2898 AD)', 
+                        director: 'நாக் அஸ்வின்', 
+                        cast: 'பிரபாஸ், தீபிகா படுகோன், அமிதாப் பச்சன்', 
+                        tagline: 'கி.பி 2898 இல் மனிதகுலத்தின் கடைசி நம்பிக்கை.', 
+                        consensus: 'இந்திய சினிமாவின் மிகப்பெரிய அறிவியல் புனைகதை படைப்பு.', 
+                        fullReview: `எதிர்கால உலகில் காசி நகரத்தில் நடக்கும் நிகழ்வுகளை மையமாக வைத்து எடுக்கப்பட்ட பிரம்மாண்ட திரைப்படம் இது.`, 
+                        pros: ['அற்புதமான காட்சி அமைப்பு', 'அமிதாப் பச்சனின் நடிப்பு'], 
+                        cons: ['இரண்டாம் பாதியில் மெதுவான திரைக்கதை'] 
+                    }
+                },
+                comments: [] 
             },
             {
-                id: 'dune-2', categoryIndex: 2, year: 2024, runtime: '166 min', rating: 4.8,
-                poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
-                banner: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1600&q=80',
-                isFeatured: true,
-                content: {
-                    si: { title: 'ඩූන්: දෙවන කොටස (Dune: Part Two)', director: 'ඩෙනිස් විල්නොව්', cast: 'තිමොති චාලමෙට්, සෙන්ඩායා', tagline: 'අනාගතයේ ඉරණම වැලි කතරේ ලියැවේ.', consensus: 'නූතන Sci-Fi සිනමාවේ ස්වර්ණමය සලකුණ. දෘශ්‍ය හා ශ්‍රව්‍ය අත්දැකීමේ උපරිමය.', fullReview: `ඩෙනිස් විල්නොව් විසින් සිනමාපටගත කළ Dune 2, හොලිවුඩ් අභ්‍යවකාශ සිනමා ඉතිහාසයේ නව පිටුවක් පෙරළයි. ඇරකිස් කාන්තාරයේ දර්ශන සහ හෑන්ස් සිමර්ගේ පසුබිම් සංගීතය ප්‍රේක්ෂකයා වෙනත් ලෝකයකට ගෙන යයි.`, pros: ['අති බ්‍රහත් VFX & IMAX කැමරාකරණය', 'හෑන්ස් සිමර්ගේ සංගීතය'], cons: ['ධාවන කාලය පැය 2.5 ඉක්මවීම'] },
-                    en: { title: 'Dune: Part Two', director: 'Denis Villeneuve', cast: 'Timothée Chalamet, Zendaya', tagline: 'Beyond fear, destiny awaits on Arrakis.', consensus: 'A monumental Sci-Fi spectacle destined to define a generation of epic filmmaking.', fullReview: `Denis Villeneuve fulfills the promise of Frank Herbert’s seminal novel with Dune: Part Two. Sweeping desert landscapes, apocalyptic warfare, and Hans Zimmer’s thundering score produce pure cinematic ecstasy.`, pros: ['Peerless visual design and IMAX imagery', 'Hans Zimmer score', 'Commanding lead performances'], cons: ['Substantial runtime requirement'] },
-                    ta: { title: 'டூன்: பகுதி 2 (Dune: Part Two)', director: 'டெனிஸ் வில்லெனுவே', cast: 'திமோதி சலமே, செண்டாயா', tagline: 'எதிர்காலத்தின் தலைவிதி பாலைவனத்தில் எழுதப்படுகிறது.', consensus: 'நவீன அறிவியல்பனைவு (Sci-Fi) சினிமாவின் பிரம்மாண்டமான படைப்பு.', fullReview: `'டூன் பகுதி 2' திரைப்படம் ஹாலிவுட்டின் சிறந்த பிரம்மாண்ட திரையனுபவத்தை வழங்குகிறது. ஹான்ஸ் ஜிம்மரின் பின்னணி இசையும் காட்சிகளும் நம்மை வேறு உலகிற்கு அழைத்துச் செல்கின்றன.`, pros: ['பிரமிக்க வைக்கும் காட்சி வடிவமைப்பு', 'ஹான்ஸ் ஜிம்மரின் இசை'], cons: ['நீண்ட நேரப் படம்'] }
-                }
-            },
-            {
-                id: 'koombiyo', categoryIndex: 4, year: 2017, runtime: '57 Episodes', rating: 4.9,
-                poster: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80',
-                banner: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1600&q=80',
+                id: 'vishuwa', 
+                categoryIndex: 1, // Sinhala Cinema
+                year: 2024, 
+                runtime: '115 min', 
+                rating: 4.2,
+                poster: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80',
+                banner: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80',
                 isFeatured: false,
                 content: {
-                    si: { title: 'කූඹියෝ (Koombiyo)', director: 'ලක්මාල් ධර්මරත්න', cast: 'තුමිඳු දොඩන්තැන්න, කලණ ගුණසේකර', tagline: 'ලංකාවේ ක්‍රමවේදය අභියෝගයට ලක්කළ ජෙහාන්ගේ මනස.', consensus: 'ශ්‍රී ලාංකේය පුංචි තිරයේ විප්ලවයක් සිදුකළ crime-thriller ශානරයේ අතිසාර්ථක නිර්මාණය.', fullReview: `ලංකාවේ ටෙලිනාට්‍ය රසවින්දනය වෙනස්ම මාවතකට යොමුකළ 'කූඹියෝ', ජෙහාන් සහ ප්‍රියන්තගේ සංකීර්ණ අපරාධ සැලසුම් ඔස්සේ කුතුහලය උපරිමයෙන් පවත්වා ගනී.`, pros: ['තුමිඳු සහ කලණගේ ප්‍රබල රංගනය', 'බුද්ධිමත් තිරපිටපත'], cons: ['දෙවන කොටසක් නොපැමිණීම'] },
-                    en: { title: 'Koombiyo', director: 'Lakmal Dharmarathna', cast: 'Thumindu Dodantenna, Kalana Gunasekara', tagline: 'Outsmarting the systemic flaws of Sri Lanka.', consensus: 'The revolutionary crime drama series that redefined Sri Lankan television storytelling.', fullReview: `Koombiyo follows Jehan and Priyantha, two cunning masterminds executing intricate schemes in Colombo. It remains a gold standard in modern Sri Lankan media culture.`, pros: ['Iconic character chemistry', 'Sharp socio-political writing'], cons: ['Awaiting a potential sequel'] },
-                    ta: { title: 'கூம்பியோ (Koombiyo)', director: 'லக்மால் தர்மரத்ன', cast: 'துமிந்து தொடந்தன்ன, கலண குணசேகர', tagline: 'இலங்கை சமூகத்தின் அமைப்பை சவாலுக்குட்படுத்தும் மனம்.', consensus: 'இலங்கை சின்னத்திரையில் புரட்சியை ஏற்படுத்திய குற்றவியல் தொடர்.', fullReview: `'கூம்பியோ' தொடர் ஜெஹான் மற்றும் பிரியந்தா ஆகிய இரு கதாபாத்திரங்களின் நுட்பமான குற்றத்திட்டங்கள் மூலம் ரசிகர்களைக் கவர்ந்தது.`, pros: ['சிறந்த நடிப்பு கூட்டணி', 'புத்திசாலித்தனமான திரைக்கதை'], cons: ['இரண்டாம் பாகம் இன்னும் வரவில்லை'] }
-                }
+                    si: { 
+                        title: 'විශ්ව (Vishuwa)', 
+                        director: 'අපේක්ෂා පින්තු', 
+                        cast: 'තුමිඳු දොඩන්තැන්න, අකිල් අමරසිංහ', 
+                        tagline: 'සමාජයේ යටි පතුලේ ජීවත් වන අයගේ කතාව.', 
+                        consensus: 'සරලව හදපු නමුත් හදවතට වැදෙන සිංහල චිත්‍රපටයක්.', 
+                        fullReview: `මෙය තවමත් නිකුත් වී නැති නමුත්, මේ වසරේ බලාපොරොත්තු තබා සිටින සිංහල චිත්‍රපටයකි. (මේක උදාහරණයක් ලෙස පමණක් එකතු කර ඇත).`, 
+                        pros: ['යථාර්ථවාදී රංගනය'], 
+                        cons: ['නිකුත් වීමට තව ටික කලක් ඇත'] 
+                    },
+                    en: { 
+                        title: 'Vishuwa', 
+                        director: 'Apeksha Pinthu', 
+                        cast: 'Thumindu Dodantenna, Akila Amarasinha', 
+                        tagline: 'A story of the marginalized.', 
+                        consensus: 'A simple yet heart-touching Sinhala cinema experience.', 
+                        fullReview: `This upcoming Sinhala film is highly anticipated. (Added here as a placeholder to show Sinhala category works).`, 
+                        pros: ['Realistic performances'], 
+                        cons: ['Not released yet'] 
+                    },
+                    ta: { 
+                        title: 'விஷ்வா (Vishuwa)', 
+                        director: 'அபேக்ஷா பிந்து', 
+                        cast: 'துமிந்து தொடந்தன்ன, அகில அமரசிங்க', 
+                        tagline: 'ஒதுக்கப்பட்டவர்களின் கதை.', 
+                        consensus: 'எளிமையான ஆனால் இதயத்தைத் தொடும் சிங்கள திரைப்படம்.', 
+                        fullReview: `இது வெளிவரவிருக்கும் ஒரு சிங்கள திரைப்படம். (உதாரணத்திற்காக மட்டுமே இங்கு சேர்க்கப்பட்டுள்ளது).`, 
+                        pros: ['யதார்த்தமான நடிப்பு'], 
+                        cons: ['இன்னும் வெளியாகவில்லை'] 
+                    }
+                },
+                comments: [] 
             }
+        ]; // <--- මෙතනින් අවසන් වේ
+      
         ];
 
         let currentLang = 'si';
