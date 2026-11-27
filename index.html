@@ -291,14 +291,14 @@
         // ==========================================
         // 🚀 SUPABASE CONFIGURATION (මෙතන වෙනස් කරන්න)
         // ==========================================
-       const SUPABASE_URL = 'https://vwdbpzoivzskymjdcdx.supabase.co';     // ඔබේ Project URL එක මෙතනට දාන්න
-        const SUPABASE_ANON_KEY = 'sb_publishable_CRrDCnq-_eaih1MhaQ427g_jauW-pif'; // ඔබේ Publishable key එක මෙතනට දාන්න
+        const SUPABASE_URL = 'https://vwdbpzoivzskymjdcdx.supabase.co';       
+        const SUPABASE_ANON_KEY = 'ඔබගේ_Publishable_Key_එක_මෙතනට_දාන්න'; // ⚠️ මෙතන ඔබේ Key එක දාන්න
         
         const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        let commentCounts = {}; // Cache for comment counts
+        let commentCounts = {};
 
         // ==========================================
-        // TRANSLATIONS & DATA (Unchanged)
+        // TRANSLATIONS
         // ==========================================
         const translations = {
             si: {
@@ -417,138 +417,32 @@
             }
         };
 
-                const reviewsData = [
+        // ==========================================
+        // REVIEWS DATA (UPDATED)
+        // ==========================================
+        const reviewsData = [
             {
-                id: 'deadpool-wolverine', 
-                categoryIndex: 2, // Hollywood
-                year: 2024, 
-                runtime: '128 min', 
-                rating: 4.7,
+                id: 'deadpool-wolverine', categoryIndex: 2, year: 2024, runtime: '128 min', rating: 4.7,
                 poster: 'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=800&q=80',
                 banner: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80',
-                isFeatured: true, // මේක මුල් පිටුවේ උඩින්ම පෙන්වයි
+                isFeatured: true,
                 content: {
-                    si: { 
-                        title: 'ඩෙඩ්පූල් සහ වුල්වරීන් (Deadpool & Wolverine)', 
-                        director: 'ෂෝන් ලෙවි', 
-                        cast: 'රයන් රේනෝල්ඩ්ස්, හියු ජැක්මන්', 
-                        tagline: 'චිත්‍රපට ලෝකයේ වඩාත්ම අහඹු සහගත එකමුතුව.', 
-                        consensus: 'මාවල් (Marvel) ලෝකයේ අලුත්ම විනෝදජනක අත්දැකීම. හාස්‍යය සහ ක්‍රියාදාමයෙන් පිරුණු අපූරු චිත්‍රපටයක්.', 
-                        fullReview: `මාවල් සිනමා විශ්වයේ බිඳවැටීමත් සමඟ, වේඩ් විල්සන් (ඩෙඩ්පූල්) තමන්ගේ ලෝකය බේරාගැනීමට සහ වීරයෙකු වීමට උත්සාහ කරයි. ඒ සඳහා ඔහුට උදව් අවශ්‍ය වන අතර, ඔහු තෝරාගන්නේ වෙනත් ලෝකයක සිටින වයිට් ලෝගන් (වුල්වරීන්).<br><br>මෙම චිත්‍රපටය ෆොක්ස් (Fox) ආයතනයේ X-Men චිත්‍රපට ගැන කරන අපූරු විහිළු මාලාවකි. රයන් රේනෝල්ඩ්ස් සහ හියු ජැක්මන්ගේ තිර රංගනය අති විශිෂ්ටය.`, 
-                        pros: ['රයන් සහ හියු අතර ඇති අපූරු රසායනය', 'මාවල් ලෝකයට ගැලපෙන හාස්‍යය', 'අපේක්ෂා නොකළ තවත් චරිත රැසක්'], 
-                        cons: ['කතාවේ ගැඹුරු අර්ථයක් නොමැති වීම'] 
-                    },
-                    en: { 
-                        title: 'Deadpool & Wolverine', 
-                        director: 'Shawn Levy', 
-                        cast: 'Ryan Reynolds, Hugh Jackman', 
-                        tagline: 'The most chaotic team-up in cinematic history.', 
-                        consensus: 'A hilarious, action-packed, and meta ride that breathes fresh life into the MCU.', 
-                        fullReview: `Wade Wilson (Deadpool) is pulled from his quiet life and drafted into a mission that requires him to team up with a reluctant Wolverine. <br><br>Packed with cameos, fourth-wall breaks, and brutal action, this film is a love letter to the pre-MCU Marvel era. Reynolds and Jackman deliver an unforgettable dynamic.`, 
-                        pros: ['Incredible chemistry between the leads', 'Meta-humor at its absolute best', 'Shocking cameos'], 
-                        cons: ['Thin plot structure'] 
-                    },
-                    ta: { 
-                        title: 'டெட்பூல் & வூல்வெரின் (Deadpool & Wolverine)', 
-                        director: 'ஷான் லெவி', 
-                        cast: 'ரயான் ரெனால்ட்ஸ், ஹக் ஜாக்மேன்', 
-                        tagline: 'சினிமா உலகின் மிகவும் கேலிக்கூத்தான கூட்டணி.', 
-                        consensus: 'நகைச்சுவை மற்றும் ஆக்ஷனால் நிரம்பிய மார்வெல் திரைப்படம். ரசிகர்களுக்கு ஒரு விருந்து.', 
-                        fullReview: `தனது உலகத்தைக் காப்பாற்றுவதற்காக வூல்வெரினுடன் இணைந்து பணியாற்றும் டெட்பூலின் கதை இது. <br><br>நிறைய கேமியோக்கள் மற்றும் நகைச்சுவையுடன் கூடிய இந்தப் படம் மார்வெல் ரசிகர்களை மகிழ்விக்கும்.`, 
-                        pros: ['நடிகர்களின் அற்புதமான நடிப்பு', 'சிறந்த நகைச்சுவை', 'எதிர்பாராத திருப்பங்கள்'], 
-                        cons: ['வலுவான கதைக்களம் இல்லாமை'] 
-                    }
-                },
-                comments: [] 
+                    si: { title: 'ඩෙඩ්පූල් සහ වුල්වරීන් (Deadpool & Wolverine)', director: 'ෂෝන් ලෙවි', cast: 'රයන් රේනෝල්ඩ්ස්, හියු ජැක්මන්', tagline: 'චිත්‍රපට ලෝකයේ වඩාත්ම අහඹු සහගත එකමුතුව.', consensus: 'මාවල් (Marvel) ලෝකයේ අලුත්ම විනෝදජනක අත්දැකීම. හාස්‍යය සහ ක්‍රියාදාමයෙන් පිරුණු අපූරු චිත්‍රපටයක්.', fullReview: `මාවල් සිනමා විශ්වයේ බිඳවැටීමත් සමඟ, වේඩ් විල්සන් (ඩෙඩ්පූල්) තමන්ගේ ලෝකය බේරාගැනීමට සහ වීරයෙකු වීමට උත්සාහ කරයි. ඒ සඳහා ඔහුට උදව් අවශ්‍ය වන අතර, ඔහු තෝරාගන්නේ වෙනත් ලෝකයක සිටින වයිට් ලෝගන් (වුල්වරීන්).<br><br>මෙම චිත්‍රපටය ෆොක්ස් (Fox) ආයතනයේ X-Men චිත්‍රපට ගැන කරන අපූරු විහිළු මාලාවකි. රයන් රේනෝල්ඩ්ස් සහ හියු ජැක්මන්ගේ තිර රංගනය අති විශිෂ්ටය.`, pros: ['රයන් සහ හියු අතර ඇති අපූරු රසායනය', 'මාවල් ලෝකයට ගැලපෙන හාස්‍යය', 'අපේක්ෂා නොකළ තවත් චරිත රැසක්'], cons: ['කතාවේ ගැඹුරු අර්ථයක් නොමැති වීම'] },
+                    en: { title: 'Deadpool & Wolverine', director: 'Shawn Levy', cast: 'Ryan Reynolds, Hugh Jackman', tagline: 'The most chaotic team-up in cinematic history.', consensus: 'A hilarious, action-packed, and meta ride that breathes fresh life into the MCU.', fullReview: `Wade Wilson (Deadpool) is pulled from his quiet life and drafted into a mission that requires him to team up with a reluctant Wolverine. <br><br>Packed with cameos, fourth-wall breaks, and brutal action, this film is a love letter to the pre-MCU Marvel era. Reynolds and Jackman deliver an unforgettable dynamic.`, pros: ['Incredible chemistry between the leads', 'Meta-humor at its absolute best', 'Shocking cameos'], cons: ['Thin plot structure'] },
+                    ta: { title: 'டெட்பூல் & வூல்வெரின் (Deadpool & Wolverine)', director: 'ஷான் லெவி', cast: 'ரயான் ரெனால்ட்ஸ், ஹக் ஜாக்மேன்', tagline: 'சினிமா உலகின் மிகவும் கேலிக்கூத்தான கூட்டணி.', consensus: 'நகைச்சுவை மற்றும் ஆக்ஷனால் நிரம்பிய மார்வெல் திரைப்படம். ரசிகர்களுக்கு ஒரு விருந்து.', fullReview: `தனது உலகத்தைக் காப்பாற்றுவதற்காக வூல்வெரினுடன் இணைந்து பணியாற்றும் டெட்பூலின் கதை இது. <br><br>நிறைய கேமியோக்கள் மற்றும் நகைச்சுவையுடன் கூடிய இந்தப் படம் மார்வெல் ரசிகர்களை மகிழ்விக்கும்.`, pros: ['நடிகர்களின் அற்புதமான நடிப்பு', 'சிறந்த நகைச்சுவை', 'எதிர்பாராத திருப்பங்கள்'], cons: ['வலுவான கதைக்களம் இல்லாமை'] }
+                }
             },
             {
-                id: 'kalki-2898', 
-                categoryIndex: 3, // South Indian / Bollywood
-                year: 2024, 
-                runtime: '180 min', 
-                rating: 4.5,
+                id: 'kalki-2898', categoryIndex: 3, year: 2024, runtime: '180 min', rating: 4.5,
                 poster: 'https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?auto=format&fit=crop&w=800&q=80',
                 banner: 'https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=1600&q=80',
                 isFeatured: true,
                 content: {
-                    si: { 
-                        title: 'කල්කි 2898 AD (Kalki 2898 AD)', 
-                        director: 'නාග් අශ්වින්', 
-                        cast: 'ප්‍රභාස්, දීපිකා පඩුකෝන්, අමිතාබ් බච්චන්', 
-                        tagline: 'ක්‍රි.ව. 2898 හි කාශී නගරයේ අවසන් බලාපොරොත්තුව.', 
-                        consensus: 'ඉන්දියානු සිනමාවේ අති දැවැන්ත ආයෝජනයක් සහිත, විශ්වීය පරිමාණයේ විද්‍යා ප්‍රබන්ධ නිර්මාණයක්.', 
-                        fullReview: `මහාභාරත යුගයේ සිට ක්‍රි.ව. 2898 දක්වා විහිදෙන කතාවක් රැගෙන එන 'කල්කි 2898 AD', අනාගත ලෝකයේ අවසාන නගරය වන කාශීහි ජීවත් වන මිනිසුන්ගේ අරගලය විස්තර කරයි.`, 
-                        pros: ['අති බ්‍රහත් VFX සහ කලා නිර්මාණ', 'අමිතාබ් බච්චන්ගේ රංගනය'], 
-                        cons: ['දෙවන භාගයේ වේගය අඩු වීම'] 
-                    },
-                    en: { 
-                        title: 'Kalki 2898 AD', 
-                        director: 'Nag Ashwin', 
-                        cast: 'Prabhas, Deepika Padukone, Amitabh Bachchan', 
-                        tagline: 'The last hope of humanity in the year 2898.', 
-                        consensus: 'A visually spectacular and ambitious sci-fi epic blending Indian mythology with a dystopian future.', 
-                        fullReview: `Set in a dystopian future in the city of Kasi, the film weaves ancient mythology with modern sci-fi elements. The scale of the production is unmatched in Indian cinema.`, 
-                        pros: ['Breathtaking world-building', 'Amitabh Bachchan\'s standout performance'], 
-                        cons: ['Slow pacing in the second half'] 
-                    },
-                    ta: { 
-                        title: 'கல்கி 2898 AD (Kalki 2898 AD)', 
-                        director: 'நாக் அஸ்வின்', 
-                        cast: 'பிரபாஸ், தீபிகா படுகோன், அமிதாப் பச்சன்', 
-                        tagline: 'கி.பி 2898 இல் மனிதகுலத்தின் கடைசி நம்பிக்கை.', 
-                        consensus: 'இந்திய சினிமாவின் மிகப்பெரிய அறிவியல் புனைகதை படைப்பு.', 
-                        fullReview: `எதிர்கால உலகில் காசி நகரத்தில் நடக்கும் நிகழ்வுகளை மையமாக வைத்து எடுக்கப்பட்ட பிரம்மாண்ட திரைப்படம் இது.`, 
-                        pros: ['அற்புதமான காட்சி அமைப்பு', 'அமிதாப் பச்சனின் நடிப்பு'], 
-                        cons: ['இரண்டாம் பாதியில் மெதுவான திரைக்கதை'] 
-                    }
-                },
-                comments: [] 
-            },
-            {
-                id: 'vishuwa', 
-                categoryIndex: 1, // Sinhala Cinema
-                year: 2024, 
-                runtime: '115 min', 
-                rating: 4.2,
-                poster: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80',
-                banner: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80',
-                isFeatured: false,
-                content: {
-                    si: { 
-                        title: 'විශ්ව (Vishuwa)', 
-                        director: 'අපේක්ෂා පින්තු', 
-                        cast: 'තුමිඳු දොඩන්තැන්න, අකිල් අමරසිංහ', 
-                        tagline: 'සමාජයේ යටි පතුලේ ජීවත් වන අයගේ කතාව.', 
-                        consensus: 'සරලව හදපු නමුත් හදවතට වැදෙන සිංහල චිත්‍රපටයක්.', 
-                        fullReview: `මෙය තවමත් නිකුත් වී නැති නමුත්, මේ වසරේ බලාපොරොත්තු තබා සිටින සිංහල චිත්‍රපටයකි. (මේක උදාහරණයක් ලෙස පමණක් එකතු කර ඇත).`, 
-                        pros: ['යථාර්ථවාදී රංගනය'], 
-                        cons: ['නිකුත් වීමට තව ටික කලක් ඇත'] 
-                    },
-                    en: { 
-                        title: 'Vishuwa', 
-                        director: 'Apeksha Pinthu', 
-                        cast: 'Thumindu Dodantenna, Akila Amarasinha', 
-                        tagline: 'A story of the marginalized.', 
-                        consensus: 'A simple yet heart-touching Sinhala cinema experience.', 
-                        fullReview: `This upcoming Sinhala film is highly anticipated. (Added here as a placeholder to show Sinhala category works).`, 
-                        pros: ['Realistic performances'], 
-                        cons: ['Not released yet'] 
-                    },
-                    ta: { 
-                        title: 'விஷ்வா (Vishuwa)', 
-                        director: 'அபேக்ஷா பிந்து', 
-                        cast: 'துமிந்து தொடந்தன்ன, அகில அமரசிங்க', 
-                        tagline: 'ஒதுக்கப்பட்டவர்களின் கதை.', 
-                        consensus: 'எளிமையான ஆனால் இதயத்தைத் தொடும் சிங்கள திரைப்படம்.', 
-                        fullReview: `இது வெளிவரவிருக்கும் ஒரு சிங்கள திரைப்படம். (உதாரணத்திற்காக மட்டுமே இங்கு சேர்க்கப்பட்டுள்ளது).`, 
-                        pros: ['யதார்த்தமான நடிப்பு'], 
-                        cons: ['இன்னும் வெளியாகவில்லை'] 
-                    }
-                },
-                comments: [] 
+                    si: { title: 'කල්කි 2898 AD (Kalki 2898 AD)', director: 'නාග් අශ්වින්', cast: 'ප්‍රභාස්, දීපිකා පඩුකෝන්, අමිතාබ් බච්චන්', tagline: 'ක්‍රි.ව. 2898 හි කාශී නගරයේ අවසන් බලාපොරොත්තුව.', consensus: 'ඉන්දියානු සිනමාවේ අති දැවැන්ත ආයෝජනයක් සහිත, විශ්වීය පරිමාණයේ විද්‍යා ප්‍රබන්ධ නිර්මාණයක්.', fullReview: `මහාභාරත යුගයේ සිට ක්‍රි.ව. 2898 දක්වා විහිදෙන කතාවක් රැගෙන එන 'කල්කි 2898 AD', අනාගත ලෝකයේ අවසාන නගරය වන කාශීහි ජීවත් වන මිනිසුන්ගේ අරගලය විස්තර කරයි.`, pros: ['අති බ්‍රහත් VFX සහ කලා නිර්මාණ', 'අමිතාබ් බච්චන්ගේ රංගනය'], cons: ['දෙවන භාගයේ වේගය අඩු වීම'] },
+                    en: { title: 'Kalki 2898 AD', director: 'Nag Ashwin', cast: 'Prabhas, Deepika Padukone, Amitabh Bachchan', tagline: 'The last hope of humanity in the year 2898.', consensus: 'A visually spectacular and ambitious sci-fi epic blending Indian mythology with a dystopian future.', fullReview: `Set in a dystopian future in the city of Kasi, the film weaves ancient mythology with modern sci-fi elements. The scale of the production is unmatched in Indian cinema.`, pros: ['Breathtaking world-building', 'Amitabh Bachchan\'s standout performance'], cons: ['Slow pacing in the second half'] },
+                    ta: { title: 'கல்கி 2898 AD (Kalki 2898 AD)', director: 'நாக் அஸ்வின்', cast: 'பிரபாஸ், தீபிகா படுகோன், அமிதாப் பச்சன்', tagline: 'கி.பி 2898 இல் மனிதகுலத்தின் கடைசி நம்பிக்கை.', consensus: 'இந்திய சினிமாவின் மிகப்பெரிய அறிவியல் புனைகதை படைப்பு.', fullReview: `எதிர்கால உலகில் காசி நகரத்தில் நடக்கும் நிகழ்வுகளை மையமாக வைத்து எடுக்கப்பட்ட பிரம்மாண்ட திரைப்படம் இது.`, pros: ['அற்புதமான காட்சி அமைப்பு', 'அமிதாப் பச்சனின் நடிப்பு'], cons: ['இரண்டாம் பாதியில் மெதுவான திரைக்கதை'] }
+                }
             }
-        ]; // <--- මෙතනින් අවසන් වේ
-      
         ];
 
         let currentLang = 'si';
@@ -561,30 +455,36 @@
         // SUPABASE FUNCTIONS
         // ==========================================
         async function loadCommentCounts() {
-            const { data, error } = await db.from('review_comment_counts').select('*');
-            if (error) { console.error('Count load error:', error); return; }
-            commentCounts = {};
-            (data || []).forEach(r => { commentCounts[r.review_id] = r.count; });
+            try {
+                const { data, error } = await db.from('review_comment_counts').select('*');
+                if (error) throw error;
+                commentCounts = {};
+                (data || []).forEach(r => { commentCounts[r.review_id] = r.count; });
+            } catch (e) { console.error('Count load error:', e); }
         }
 
         async function fetchComments(reviewId) {
-            const { data, error } = await db.from('comments').select('*').eq('review_id', reviewId).order('created_at', { ascending: false });
-            if (error) { console.error('Fetch error:', error); return []; }
-            return data || [];
+            try {
+                const { data, error } = await db.from('comments').select('*').eq('review_id', reviewId).order('created_at', { ascending: false });
+                if (error) throw error;
+                return data || [];
+            } catch (e) { console.error('Fetch error:', e); return []; }
         }
 
         async function addComment(reviewId, author, text) {
-            const { data, error } = await db.from('comments').insert([{ review_id: reviewId, author, text }]).select().single();
-            if (error) { console.error('Insert error:', error); return null; }
-            return data;
+            try {
+                const { data, error } = await db.from('comments').insert([{ review_id: reviewId, author, text }]).select().single();
+                if (error) throw error;
+                return data;
+            } catch (e) { console.error('Insert error:', e); return null; }
         }
 
         // ==========================================
-        // APP INITIALIZATION & UI
+        // APP INITIALIZATION
         // ==========================================
-        window.onload = async function() {
-            await loadCommentCounts();
-            updateLanguageUI();
+        window.onload = function() {
+            updateLanguageUI(); // UI එක මුලින්ම ලෝඩ් කරමු
+            loadCommentCounts(); // පස්සේ counts ටික ගෙන්නමු
         };
 
         function changeLanguage(lang) {
@@ -711,7 +611,7 @@
                 const itemLang = item.content[currentLang] || item.content['si'];
                 const categoryName = t.categories[item.categoryIndex];
                 const isSaved = savedBookmarkedIds.includes(item.id);
-                const cCount = commentCounts[item.id] || 0; // Supabase Comment Count
+                const cCount = commentCounts[item.id] || 0;
 
                 return `
                 <div class="glass-card rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
@@ -800,7 +700,6 @@
             document.getElementById('modal-pros').innerHTML = itemLang.pros.map(p => `<li>${p}</li>`).join('');
             document.getElementById('modal-cons').innerHTML = itemLang.cons.map(c => `<li>${c}</li>`).join('');
 
-            // Load Comments from Supabase
             document.getElementById('modal-comments-list').innerHTML = `<p class="text-xs text-gray-500 italic py-2"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading comments...</p>`;
             const comments = await fetchComments(id);
             renderModalCommentsFromDB(comments);
@@ -813,7 +712,7 @@
             document.getElementById('review-modal').classList.add('hidden');
             document.body.style.overflow = 'auto';
             activeModalId = null;
-            db.removeAllChannels(); // Clean up realtime listeners
+            db.removeAllChannels();
         }
 
         function renderModalCommentsFromDB(comments) {
